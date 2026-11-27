@@ -1,0 +1,264 @@
+{
+  "groups": {
+    "joint": [
+      "a",
+      "b",
+      "c"
+    ],
+    "pair": [
+      "a",
+      "b"
+    ],
+    "isolated": [
+      "d"
+    ]
+  },
+  "observations": [
+    {
+      "id": "t1",
+      "value": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "d": 11
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "t2",
+      "value": {
+        "a": -1,
+        "b": -1,
+        "c": -1,
+        "d": 10
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "t3",
+      "value": {
+        "a": 1,
+        "b": 1,
+        "d": 12
+      },
+      "weight": 0.75
+    },
+    {
+      "id": "t4",
+      "value": {
+        "a": -1,
+        "b": -1,
+        "d": 15
+      },
+      "weight": 0.75
+    },
+    {
+      "id": "t5",
+      "value": {
+        "a": 1,
+        "c": 1,
+        "d": 13
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "t6",
+      "value": {
+        "a": -1,
+        "c": -1,
+        "d": 14
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "t7",
+      "value": {
+        "b": 1,
+        "c": -1,
+        "d": 11
+      },
+      "weight": 2.0
+    },
+    {
+      "id": "t8",
+      "value": {
+        "b": -1,
+        "c": 1,
+        "d": 9
+      },
+      "weight": 2.0
+    },
+    {
+      "id": "t9",
+      "value": {
+        "a": 0,
+        "b": 1,
+        "c": 0,
+        "d": 13
+      },
+      "weight": 0.5
+    }
+  ],
+  "updates": [
+    {
+      "id": "B1",
+      "put": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "drop": [],
+      "weights": {}
+    },
+    {
+      "id": "B2",
+      "put": [
+        "t7",
+        "t8"
+      ],
+      "drop": [
+        "t1",
+        "t2"
+      ],
+      "weights": {
+        "t4": 0.5
+      }
+    },
+    {
+      "id": "B2",
+      "put": [
+        "t7",
+        "t8"
+      ],
+      "drop": [
+        "t1",
+        "t2"
+      ],
+      "weights": {
+        "t4": 0.5
+      }
+    },
+    {
+      "id": "B3",
+      "put": [
+        "t9"
+      ],
+      "drop": [
+        "t5",
+        "t6"
+      ],
+      "weights": {}
+    }
+  ],
+  "policies": {
+    "joint": {
+      "min_effective": 1.9,
+      "lambdas": [
+        0.125,
+        0.75,
+        1.5
+      ],
+      "stale": 1
+    },
+    "pair": {
+      "min_effective": 1.9,
+      "lambdas": [
+        0.125,
+        0.75
+      ],
+      "stale": 1
+    },
+    "isolated": {
+      "min_effective": 2,
+      "lambdas": [
+        0.125
+      ],
+      "stale": 0
+    }
+  },
+  "queries": [
+    {
+      "window": "B1",
+      "group": "joint",
+      "rhs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "via": "replay"
+    },
+    {
+      "window": "B2",
+      "group": "joint",
+      "rhs": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "via": "online",
+      "allowed_lambdas": [
+        0.125
+      ],
+      "max_stale": 1
+    },
+    {
+      "window": "B2",
+      "group": "pair",
+      "rhs": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "via": "online",
+      "allowed_lambdas": [
+        0.125
+      ]
+    },
+    {
+      "window": "B3",
+      "group": "joint",
+      "rhs": [
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "via": "replay"
+    }
+  ],
+  "load": {
+    "channels": 32,
+    "window_size": 16384,
+    "updates": 24,
+    "substitutes": 3,
+    "query_rhs": 12,
+    "seed": 456,
+    "workspace_bytes": 2400000
+  }
+}
